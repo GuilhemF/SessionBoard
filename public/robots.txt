@@ -1,0 +1,28 @@
+# Site volontairement non reference : ni Google, ni moteurs IA.
+#
+# Robots d'IA / d'entrainement : blocage complet (ils respectent robots.txt).
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: PerplexityBot
+User-agent: PerplexityBot/1.0
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: Applebot-Extended
+User-agent: cohere-ai
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: Diffbot
+User-agent: Timpibot
+Disallow: /
+
+# Moteurs de recherche classiques : autorises a explorer, uniquement pour LIRE
+# le noindex (meta robots + en-tete X-Robots-Tag) qui garantit la desindexation.
+# Ne PAS mettre "Disallow: /" ici, sinon le noindex ne serait jamais vu.
+User-agent: *
+Disallow:

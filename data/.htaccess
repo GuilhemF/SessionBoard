@@ -1,0 +1,2 @@
+# Bloque tout acces HTTP direct au dossier data (base SQLite).
+Require all denied

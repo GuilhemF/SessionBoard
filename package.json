@@ -1,0 +1,26 @@
+{
+  "name": "sessionboard",
+  "version": "1.0.0",
+  "description": "Gestion des inscriptions aux seances recurrentes d'un groupe. Front statique Astro + API PHP/SQLite.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "api": "php -S 127.0.0.1:8788 -t .",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/react": "^6.0.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.2.10",
+    "@fontsource-variable/outfit": "^5.2.8",
+    "@tailwindcss/vite": "^4.3.2",
+    "astro": "^7.0.6",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "marked": "^18.0.6",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.2"
+  }
+}

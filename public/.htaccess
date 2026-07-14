@@ -1,0 +1,13 @@
+# Empeche l'indexation de tout le site (moteurs de recherche + IA), sur toutes
+# les reponses : pages, images, .md, etc. Site public mais volontairement absent
+# de Google et des moteurs IA. Complete la meta robots des pages HTML.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noai, noimageai"
+</IfModule>
+
+# Cache long pour les assets fingerprintes par Astro (noms hashes)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

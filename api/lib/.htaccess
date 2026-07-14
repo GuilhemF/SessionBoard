@@ -1,0 +1,2 @@
+# Le bootstrap n'est pas un endpoint : pas d'acces HTTP direct.
+Require all denied

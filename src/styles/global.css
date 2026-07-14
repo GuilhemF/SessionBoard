@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/*
+  SessionBoard - direction artistique
+  Editorial "encre & papier" : fond creme chaud, encre vert-noir profond,
+  accent bleu roi, touches ambre. Bricolage Grotesque (display) + Outfit (UI).
+*/
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Outfit Variable", system-ui, sans-serif;
+  --font-sans: "Outfit Variable", system-ui, sans-serif;
+
+  --color-paper: #f6f3ec;
+  --color-cream: #efeadf;
+  --color-card: #fffdf8;
+  --color-ink: #182420;
+  --color-ink-soft: #46544e;
+  --color-ink-faint: #8a958f;
+  --color-line: #ddd6c8;
+
+  --color-pine: #264378;
+  --color-pine-deep: #1a2f58;
+  --color-pine-soft: #e5ebf5;
+  --color-amber: #b97914;
+  --color-amber-soft: #f6ead2;
+  --color-clay: #a44a32;
+  --color-clay-soft: #f3e2dc;
+
+  --radius-xl2: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(24 36 32 / 0.05), 0 4px 16px rgb(24 36 32 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(24 36 32 / 0.06), 0 12px 32px rgb(24 36 32 / 0.12);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 0.5s var(--ease-out-soft) both;
+  --animate-pop: pop 0.35s var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0.92); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--color-pine);
+  color: var(--color-paper);
+}
+
+/* Numeraux tabulaires pour les dates */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Transition d'entree des cartes, decalee par index via --i */
+.stagger {
+  animation: rise 0.5s var(--ease-out-soft) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Impression ---------- */
+/* La feuille imprimable est masquee a l'ecran, visible seulement a l'impression. */
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html { background: #fff; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+}
+
+/* Mise en page de la feuille : compacte pour tenir sur un seul A4. */
+.print-sheet {
+  color: #182420;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+.print-banner {
+  display: block;
+  margin: 0 auto 6mm;
+  max-width: 100%;
+  max-height: 42mm;
+  object-fit: contain;
+}
+.print-eyebrow {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #46544e;
+}
+.print-title {
+  margin: 1mm 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-transform: capitalize;
+}
+.print-md { margin-bottom: 5mm; }
+.print-md :is(h1, h2, h3) {
+  margin: 0 0 1mm;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+}
+.print-md p { margin: 0 0 1.5mm; }
+.print-md strong { font-weight: 700; }
+.print-md a { color: inherit; text-decoration: underline; }
+.print-md ul { margin: 0 0 1.5mm; padding-left: 4mm; list-style: disc; }
+.print-md-center { margin: 4mm 0 0; text-align: center; }
+
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 5mm 0;
+}
+.print-table th,
+.print-table td {
+  padding: 2mm;
+  border: 0.75px solid #182420;
+  text-align: center;
+  vertical-align: middle;
+}
+.print-table th {
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.print-table .print-cap { width: 24mm; text-transform: capitalize; }
+.print-table .print-num { width: 16mm; font-weight: 600; font-variant-numeric: tabular-nums; }
+.print-table th:nth-child(4),
+.print-table td:nth-child(4) { width: 38mm; }
+
+.print-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3mm;
+  margin-top: 6mm;
+  text-align: center;
+}
+.print-qr p { margin: 0; }
+.print-qr-lead { font-weight: 700; }
+.print-qr-img { width: 30mm; height: 30mm; }

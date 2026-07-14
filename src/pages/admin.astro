@@ -1,0 +1,20 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import AdminApp from "@/components/AdminApp";
+---
+
+<Layout title="Administration du planning">
+  <header class="mx-auto w-full max-w-2xl px-4 pt-10 pb-6">
+    <a
+      href="/"
+      class="text-sm text-ink-soft hover:text-pine transition-colors underline underline-offset-4"
+      >← Retour au planning public</a
+    >
+    <h1 class="mt-3 font-display text-3xl font-bold tracking-[-5px]">
+      Administration
+    </h1>
+  </header>
+  <main>
+    <AdminApp client:only="react" />
+  </main>
+</Layout>
