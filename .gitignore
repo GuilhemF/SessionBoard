@@ -10,5 +10,8 @@ data/*.db-wal
 # Config serveur locale (chemin de la base, etc.)
 api/config.php
 
+# Vocabulaire local (voir wording.example.md)
+wording.md
+
 # macOS
 .DS_Store

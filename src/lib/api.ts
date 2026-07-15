@@ -91,6 +91,14 @@ export const api = {
       body: JSON.stringify({ session_id, locked }),
     }),
 
+  // Edite le contenu d'une seance (prenom + theme), ou la vide si les deux sont
+  // vides. Fonctionne aussi sur les dates passees/verrouillees (admin).
+  adminSetSession: (session_id: number, prenom: string, theme: string) =>
+    request<{ ok: true }>(`admin/set-session.php`, {
+      method: "POST",
+      body: JSON.stringify({ session_id, prenom, theme }),
+    }),
+
   setWeekdays: (weekdays: number[]) =>
     request<{ ok: true }>(`admin/weekdays.php`, {
       method: "POST",

@@ -21,8 +21,10 @@ import {
   ChevronDown,
   Download,
   Lock,
+  Pencil,
   Trash,
   Unlock,
+  X,
 } from "@/components/ui/icons";
 
 const WEEKDAYS = [
@@ -204,6 +206,14 @@ function PlanningTab() {
     }
   };
 
+  // Enregistre le contenu d'une seance (ou la vide si prenom+theme vides).
+  // Relance l'erreur pour que la carte garde son formulaire ouvert en cas d'echec.
+  const saveSession = async (s: AdminSessionRow, prenom: string, theme: string) => {
+    setError(null);
+    await api.adminSetSession(s.id, prenom, theme);
+    await load(month);
+  };
+
   return (
     <div>
       <MonthNav month={month} onChange={setMonth} />
@@ -255,7 +265,13 @@ function PlanningTab() {
           </p>
         )}
         {sessions?.map((s, i) => (
-          <AdminSessionCard key={s.id} session={s} index={i} onLock={setLock} />
+          <AdminSessionCard
+            key={s.id}
+            session={s}
+            index={i}
+            onLock={setLock}
+            onSave={saveSession}
+          />
         ))}
       </div>
     </div>
@@ -266,14 +282,42 @@ function AdminSessionCard({
   session: s,
   index,
   onLock,
+  onSave,
 }: {
   session: AdminSessionRow;
   index: number;
   onLock: (s: AdminSessionRow, locked: boolean) => void;
+  onSave: (s: AdminSessionRow, prenom: string, theme: string) => Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [prenom, setPrenom] = useState("");
+  const [theme, setTheme] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const past = isPast(s.date);
   const overwritten = s.history.length > 1;
+
+  const startEdit = () => {
+    setPrenom(s.last?.prenom ?? "");
+    setTheme(s.last?.theme ?? "");
+    setFormError(null);
+    setEditing(true);
+  };
+
+  // clear=true vide la seance (les deux champs vides cote API).
+  const submit = async (clear: boolean) => {
+    setSaving(true);
+    setFormError(null);
+    try {
+      await onSave(s, clear ? "" : prenom, clear ? "" : theme);
+      setEditing(false);
+    } catch (e) {
+      setFormError(e instanceof Error ? e.message : "Erreur.");
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <div
@@ -332,6 +376,24 @@ function AdminSessionCard({
               )}
             </Button>
           )}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => (editing ? setEditing(false) : startEdit())}
+            className="gap-1.5"
+            aria-expanded={editing}
+            title="Modifier le prénom et le thème"
+          >
+            {editing ? (
+              <>
+                <X width={14} height={14} /> Fermer
+              </>
+            ) : (
+              <>
+                <Pencil width={14} height={14} /> Modifier
+              </>
+            )}
+          </Button>
           {s.history.length > 0 && (
             <button
               onClick={() => setOpen(!open)}
@@ -349,6 +411,68 @@ function AdminSessionCard({
           )}
         </div>
       </div>
+
+      {editing && (
+        <div className="border-t border-line px-4 py-4 animate-rise">
+          <div className="space-y-3">
+            <div>
+              <Label htmlFor={`prenom-${s.id}`}>Prénom</Label>
+              <Input
+                id={`prenom-${s.id}`}
+                value={prenom}
+                onChange={(e) => setPrenom(e.target.value)}
+                maxLength={60}
+                placeholder="Prénom"
+              />
+            </div>
+            <div>
+              <Label htmlFor={`theme-${s.id}`}>Thème</Label>
+              <Input
+                id={`theme-${s.id}`}
+                value={theme}
+                onChange={(e) => setTheme(e.target.value)}
+                maxLength={120}
+                placeholder="Thème"
+              />
+            </div>
+            {formError && (
+              <p className="rounded-xl bg-clay-soft px-4 py-3 text-sm text-clay">
+                {formError}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                size="sm"
+                onClick={() => submit(false)}
+                disabled={saving}
+                className="gap-1.5"
+              >
+                <Check width={14} height={14} /> Enregistrer
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setEditing(false)}
+                disabled={saving}
+              >
+                Annuler
+              </Button>
+              {s.last && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => submit(true)}
+                  disabled={saving}
+                  className="ml-auto gap-1.5 text-clay"
+                  title="Vider cette date"
+                >
+                  <Trash width={14} height={14} /> Vider
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {open && s.history.length > 0 && (
         <div className="border-t border-line px-4 py-3 animate-rise">

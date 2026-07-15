@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, ApiError, type SessionRow } from "@/lib/api";
 import { currentMonth, dayName, dayNumber, isToday } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import { w } from "@/lib/wording";
 import { Button } from "@/components/ui/Button";
 import { Input, Label, Select } from "@/components/ui/Field";
 import { Sheet } from "@/components/ui/Sheet";
@@ -73,7 +74,7 @@ export default function PublicCalendar() {
 
         {sessions !== null && !error && sessions.length === 0 && (
           <p className="mt-6 rounded-xl2 border border-dashed border-line bg-card/60 px-5 py-10 text-center text-ink-faint animate-rise">
-            Aucune séance planifiée ce mois-ci.
+            {w("Aucune séance planifiée ce mois-ci.")}
           </p>
         )}
 
@@ -88,9 +89,9 @@ export default function PublicCalendar() {
               <thead>
                 <tr className="border-b border-line bg-cream/60 text-left text-[0.65rem] uppercase tracking-wider text-ink-soft">
                   <th className="py-3 pl-4 pr-2 font-semibold sm:pl-5">
-                    Séance
+                    {w("Séance")}
                   </th>
-                  <th className="py-3 px-2 font-semibold">Thème</th>
+                  <th className="py-3 px-2 font-semibold">{w("Thème")}</th>
                   <th className="py-3 pl-2 pr-4 font-semibold text-right sm:pr-5">
                     Action
                   </th>
@@ -297,7 +298,7 @@ function InscriptionSheet({
             {dayName(session.date)} {dayNumber(session.date)}
           </p>
           <h3 className="mt-1 font-display text-2xl font-semibold">
-            {replacing ? "Reprendre ce créneau" : "S'inscrire pour animer"}
+            {replacing ? "Reprendre ce créneau" : w("S'inscrire pour animer")}
           </h3>
           {replacing && (
             <p className="mt-2 rounded-xl bg-amber-soft px-4 py-3 text-sm text-amber">
@@ -321,7 +322,7 @@ function InscriptionSheet({
               />
             </div>
             <div>
-              <Label htmlFor="theme">Thème de la séance</Label>
+              <Label htmlFor="theme">{w("Thème de la séance")}</Label>
               <Select
                 id="theme"
                 value={theme}

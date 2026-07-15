@@ -1,11 +1,25 @@
 ---
+import fs from "node:fs";
 import Layout from "@/layouts/Layout.astro";
 import PublicCalendar from "@/components/PublicCalendar";
 import EmailSignup from "@/components/EmailSignup";
+import { w } from "@/lib/wording";
+
+// Banniere optionnelle : affichee seulement si public/banner.png existe.
+const hasBanner = fs.existsSync("public/banner.png");
 ---
 
 <Layout title="Planning des séances">
   <header class="mx-auto w-full max-w-2xl px-4 pt-10 pb-8 text-center no-print">
+    {
+      hasBanner && (
+        <img
+          src="/banner.png"
+          alt=""
+          class="mx-auto mb-6 w-full max-w-md rounded-2xl animate-rise"
+        />
+      )
+    }
     <p
       class="inline-block rounded-full bg-pine-soft px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-pine animate-pop"
     >
@@ -14,11 +28,11 @@ import EmailSignup from "@/components/EmailSignup";
     <h1
       class="mt-4 font-display text-4xl sm:text-5xl font-bold tracking-[-5px] animate-rise"
     >
-      Qui anime la<br class="sm:hidden" /> prochaine séance&nbsp;?
+      {w("Qui anime la")}<br class="sm:hidden" />{w(" prochaine séance")}&nbsp;?
     </h1>
     <p class="mt-3 text-ink-soft animate-rise" style="animation-delay: 90ms">
-      Choisissez une date libre, indiquez votre prénom et votre thème.
-      C'est tout.
+      Choisissez une date, indiquez votre prénom et votre {w("thème")}. C'est
+      tout.
     </p>
   </header>
 
@@ -29,14 +43,4 @@ import EmailSignup from "@/components/EmailSignup";
       <EmailSignup client:visible />
     </section>
   </main>
-
-  <footer
-    class="border-t border-line py-8 text-center text-sm text-ink-faint no-print"
-  >
-    <a
-      href="/admin/"
-      class="hover:text-pine transition-colors underline underline-offset-4"
-      >Espace admin</a
-    >
-  </footer>
 </Layout>

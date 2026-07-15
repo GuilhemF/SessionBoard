@@ -50,7 +50,7 @@ sessionboard/
 │   ├── sessions.php         GET  seances d'un mois (public)
 │   ├── inscriptions.php     POST inscription / ecrasement
 │   ├── emails.php           POST toggle inscription liste email
-│   ├── install.php          Premiere installation (a supprimer apres usage)
+│   ├── install.php          Installation / reset du mdp admin (s'auto-supprime ; a verifier)
 │   └── admin/               login, logout, me, sessions (historique), lock,
 │                            weekdays (config jours recurrents), emails, export (CSV)
 ├── data/                    Base SQLite (creee automatiquement) + .htaccess de blocage
@@ -172,8 +172,10 @@ Etapes :
 1. Uploader le **contenu** de `dist/` a la racine de `www/`
 2. Uploader le dossier `api/` tel quel dans `www/api/`
 3. Uploader le dossier `data/` (il contient un `.htaccess` qui bloque tout acces HTTP direct a la base ; la base elle-meme sera creee automatiquement)
-4. Ouvrir `https://votre-domaine/api/install.php`, choisir le mot de passe admin, puis **supprimer `api/install.php` du serveur**
+4. Ouvrir `https://votre-domaine/api/install.php`, choisir le mot de passe admin. Le fichier tente de **se supprimer automatiquement** apres coup ; s'il indique qu'il n'a pas pu (permissions), **supprimer `api/install.php` du serveur** manuellement
 5. Se connecter sur `/admin/`, cocher les jours recurrents et generer les dates du mois
+
+**Reset du mot de passe admin (mdp perdu) :** re-uploader `api/install.php` et le rouvrir. C'est **volontaire** : le fichier n'a pas de garde-fou et **ecrase** le compte admin existant a chaque soumission, ce qui permet de reinitialiser un mot de passe perdu sans toucher aux autres donnees (seule la table `admin` est reecrite). En contrepartie, tant qu'il est en ligne c'est une porte de reset ouverte a tous : il tente de se supprimer seul, mais **verifier qu'il a bien disparu** apres usage.
 
 ### Deplacer la base hors de la racine web (recommande)
 
@@ -197,6 +199,10 @@ Convention type « screenshot de theme WordPress » : deposer manuellement les f
 - **`footer.md`** — texte editable affiche en bas (coordonnees du groupe). Markdown.
 
 Les `.md` sont recuperes cote client au moment de l'affichage : les modifier ne demande aucune reconstruction ni passage par l'API. Un gabarit par defaut est fourni dans `public/`.
+
+### Vocabulaire (wording.md)
+
+Certains libelles de l'appli peuvent etre adaptes sans toucher au code, via un fichier `wording.md` optionnel a la racine (ignore par git). Il liste des correspondances `source : cible` ; la casse, le pluriel et les accents sont deduits automatiquement. Sans ce fichier, les libelles par defaut sont conserves. Voir `wording.example.md` pour le format. Applique au build : relancer `npm run build` apres modification.
 
 ## Design
 

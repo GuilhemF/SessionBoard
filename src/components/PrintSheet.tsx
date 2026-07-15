@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { marked } from "marked";
 import type { SessionRow } from "@/lib/api";
 import { dayName, dayNumber, monthLabel } from "@/lib/dates";
+import { w } from "@/lib/wording";
 
 /** Vrai une fois l'image chargee. Les assets (banner, QR) sont optionnels :
  *  deposes au racine du site facon WordPress, ils s'affichent s'ils existent. */
@@ -52,7 +53,7 @@ export default function PrintSheet({
     <div className="print-only print-sheet">
       {bannerOk && <img src="/banner.png" alt="" className="print-banner" />}
 
-      <p className="print-eyebrow">Planning des seances</p>
+      <p className="print-eyebrow">{w("Planning des seances")}</p>
       <h1 className="print-title">{monthLabel(month)}</h1>
 
       {header && (
@@ -68,7 +69,7 @@ export default function PrintSheet({
             <th>Jour</th>
             <th>Date</th>
             <th>Theme</th>
-            <th>Animateur</th>
+            <th>{w("Animateur")}</th>
           </tr>
         </thead>
         <tbody>

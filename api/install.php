@@ -1,24 +1,25 @@
 <?php
 /**
- * Premiere installation : cree les tables et le compte admin unique.
+ * Installation / reset du compte admin.
  * A ouvrir une fois dans le navigateur apres upload, puis SUPPRIMER ce fichier.
- * Refuse de s'executer si un compte admin existe deja.
+ *
+ * Volontairement SANS garde-fou : chaque soumission ecrase le compte admin
+ * existant, ce qui permet de reinitialiser un mot de passe perdu en reuploadant
+ * simplement ce fichier. Il tente de se supprimer lui-meme apres coup ; si les
+ * permissions l'en empechent, supprimez-le manuellement.
  */
 
 require __DIR__ . '/lib/db.php';
 
 $pdo = db();
-$hasAdmin = (bool) $pdo->query('SELECT COUNT(*) FROM admin')->fetchColumn();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$hasAdmin) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = (string) ($_POST['password'] ?? '');
-    if (strlen($password) < 8) {
-        $error = 'Le mot de passe doit faire au moins 8 caractères.';
-    } else {
-        $pdo->prepare('INSERT INTO admin (password_hash) VALUES (?)')
-            ->execute([password_hash($password, PASSWORD_DEFAULT)]);
-        $done = true;
-    }
+    $pdo->exec('DELETE FROM admin');
+    $pdo->prepare('INSERT INTO admin (password_hash) VALUES (?)')
+        ->execute([password_hash($password, PASSWORD_DEFAULT)]);
+    $done = true;
+    $selfDeleted = @unlink(__FILE__);
 }
 
 header('Content-Type: text/html; charset=utf-8');
@@ -36,15 +37,17 @@ header('Content-Type: text/html; charset=utf-8');
   .err { background: #f3e2dc; }
 </style>
 <h1>Installation</h1>
-<?php if ($hasAdmin): ?>
-  <p class="msg">Un compte admin existe déjà. Rien à faire — supprimez ce fichier (<code>api/install.php</code>) du serveur.</p>
-<?php elseif (!empty($done)): ?>
-  <p class="msg">Compte admin créé. <strong>Supprimez maintenant ce fichier</strong> (<code>api/install.php</code>) du serveur, puis connectez-vous sur <a href="/admin/">/admin</a>.</p>
+<?php if (!empty($done)): ?>
+  <p class="msg">Compte admin défini. Connectez-vous sur <a href="/admin/">/admin</a>.</p>
+  <?php if (!empty($selfDeleted)): ?>
+    <p class="msg">Ce fichier (<code>api/install.php</code>) s'est supprimé automatiquement.</p>
+  <?php else: ?>
+    <p class="msg err"><strong>Supprimez maintenant ce fichier</strong> (<code>api/install.php</code>) du serveur : tant qu'il est en ligne, n'importe qui peut réinitialiser le mot de passe admin.</p>
+  <?php endif; ?>
 <?php else: ?>
-  <?php if (!empty($error)): ?><p class="msg err"><?= htmlspecialchars($error) ?></p><?php endif; ?>
-  <p>Base créée. Choisissez le mot de passe admin (8 caractères minimum) :</p>
+  <p>Choisissez le mot de passe admin. <strong>Attention</strong> : ceci écrase le compte admin existant.</p>
   <form method="post">
-    <input type="password" name="password" minlength="8" required autofocus>
-    <button type="submit">Créer le compte admin</button>
+    <input type="password" name="password" required autofocus>
+    <button type="submit">Définir le mot de passe admin</button>
   </form>
 <?php endif; ?>
