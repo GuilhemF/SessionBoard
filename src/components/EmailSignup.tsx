@@ -66,10 +66,10 @@ export default function EmailSignup() {
           required
           maxLength={254}
           aria-label="Adresse email"
-          className="flex-1"
-        />
+          className="sm:flex-1"
+        /> 
         <Button type="submit" disabled={busy} className="sm:w-auto">
-          {busy ? "Envoi…" : "S'inscrire à la liste"}
+          {busy ? "Envoi…" : "S'inscrire sur la liste"}
         </Button>
       </form>
 

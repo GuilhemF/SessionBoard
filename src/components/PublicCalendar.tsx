@@ -84,7 +84,7 @@ export default function PublicCalendar() {
               <colgroup>
                 <col className="w-20 sm:w-28" />
                 <col />
-                <col className="w-24 sm:w-36" />
+                <col className="w-36" />
               </colgroup>
               <thead>
                 <tr className="border-b border-line bg-cream/60 text-left text-[0.65rem] uppercase tracking-wider text-ink-soft">
@@ -184,7 +184,7 @@ function SessionRow({
       <td className="py-2.5 px-2 align-middle">
         {taken ? (
           <>
-            <p className="truncate font-medium text-ink">{s.last!.theme}</p>
+            <p className="font-medium text-ink break-words">{s.last!.theme}</p>
             <p className="truncate text-xs text-ink-soft">
               {s.last!.prenom}
               {today && (

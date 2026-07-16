@@ -67,3 +67,6 @@ export const Pencil = (p: SVGProps<SVGSVGElement>) => (
 export const X = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M18 6 6 18M6 6l12 12" /></svg>
 );
+export const Calendar = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M8 2v4M16 2v4M3.5 9.5h17M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" /></svg>
+);

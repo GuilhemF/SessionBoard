@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/Button";
 import { Input, Label } from "@/components/ui/Field";
 import { MonthNav } from "@/components/MonthNav";
 import {
+  Calendar,
   Check,
   ChevronDown,
   Download,
@@ -579,10 +580,15 @@ function EmailsTab() {
             className="stagger flex items-center gap-3 px-5 py-3"
             style={{ "--i": i } as React.CSSProperties}
           >
-            <span className="min-w-0 flex-1 truncate">{e.email}</span>
-            <span className="hidden sm:block text-xs text-ink-faint">
-              {formatDateTime(e.added_at)}
-            </span>
+            <div className="min-w-0 flex-1">
+              <span className="block truncate text-ink">{e.email}</span>
+              <span className="mt-0.5 flex items-center gap-1.5 text-xs font-normal tracking-wide text-ink-faint">
+                <Calendar width={12} height={12} className="shrink-0 opacity-70" />
+                <span className="truncate">
+                  Inscrit le {formatDateTime(e.added_at)}
+                </span>
+              </span>
+            </div>
             <Button
               variant="danger"
               size="icon"
